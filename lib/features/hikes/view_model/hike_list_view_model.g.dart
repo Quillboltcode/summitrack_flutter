@@ -40,7 +40,7 @@ final class HikeListProvider extends $NotifierProvider<HikeList, List<Hike>> {
   }
 }
 
-String _$hikeListHash() => r'78921ef76b8906d59dcc8aeaffec10f1e0bdffe0';
+String _$hikeListHash() => r'ccb1ad2efe71d1da9f5f3b6649cb9522aaadb6d5';
 
 abstract class _$HikeList extends $Notifier<List<Hike>> {
   List<Hike> build();

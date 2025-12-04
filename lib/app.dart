@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'features/hikes/view/hike_list_page.dart';
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+import 'core/app_router.dart';
+class HikingApp extends StatelessWidget {
+  const HikingApp({super.key});
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'SummitTrack',
       theme: ThemeData(useMaterial3: true),
-      home: const HikeListPage(),
+      routerConfig: router,
+      debugShowCheckedModeBanner: false,
     );
   }
 }

@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:drift/native.dart';
 import 'package:summitrack/core/database/app_database.dart';
 
 // ---- fake platform implementation ----

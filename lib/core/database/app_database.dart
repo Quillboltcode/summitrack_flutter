@@ -1,7 +1,5 @@
-
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
-
 
 part 'app_database.g.dart';
 
@@ -18,6 +16,18 @@ class Hikes extends Table {
   TextColumn get estimatedDuration => text().nullable()();
   TextColumn get hikeType => text().nullable()();
   TextColumn get imageUrl => text().nullable()();
+
+  // Columns for single-point location
+  RealColumn get latitude => real().nullable()();
+  RealColumn get longitude => real().nullable()();
+
+  // Columns for route data
+  RealColumn get elevationGain => real().nullable()();
+  TextColumn get routeGeojson => text().nullable()();
+  RealColumn get startLat => real().nullable()();
+  RealColumn get startLong => real().nullable()();
+  RealColumn get endLat => real().nullable()();
+  RealColumn get endLong => real().nullable()();
 }
 
 /* ---------- database ---------- */
@@ -26,13 +36,40 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2; // Incremented from 1 to 2
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (migrator, from, to) async {
+          if (from < 2) {
+            // In version 2, we add all the new route-related columns
+            // We must add them one by one
+            await migrator.addColumn(hikes, hikes.latitude);
+            await migrator.addColumn(hikes, hikes.longitude);
+            await migrator.addColumn(hikes, hikes.elevationGain);
+            await migrator.addColumn(hikes, hikes.routeGeojson);
+            await migrator.addColumn(hikes, hikes.startLat);
+            await migrator.addColumn(hikes, hikes.startLong);
+            await migrator.addColumn(hikes, hikes.endLat);
+            await migrator.addColumn(hikes, hikes.endLong);
+          }
+        },
+      );
 
   Future<int> insertHike(HikesCompanion companion) =>
       into(hikes).insert(companion);
 
   Future<List<Hike>> allHikes() =>
       (select(hikes)..orderBy([(t) => OrderingTerm.desc(t.date)])).get();
+
+  Future<Hike?> hikeById(int id) =>
+      (select(hikes)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  Future<bool> updateHike(HikesCompanion companion) =>
+      update(hikes).replace(companion);
+
+  Future<int> deleteHike(int id) =>
+      (delete(hikes)..where((t) => t.id.equals(id))).go();
 }
 
 /* ---------- single connection helper ---------- */
@@ -46,8 +83,8 @@ QueryExecutor _openConnection() {
     web: DriftWebOptions(
       sqlite3Wasm: Uri.parse('sqlite3.wasm'),
       driftWorker: Uri.parse('drift_worker.js'),
+
       // store data in IndexedDB
-      
     ),
   );
 }

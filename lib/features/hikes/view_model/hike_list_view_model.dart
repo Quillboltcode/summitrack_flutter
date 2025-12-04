@@ -1,6 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../model/hike.dart';
-import '../repository/hike_repository.dart';
 import '../../../core/providers.dart';
 
 part 'hike_list_view_model.g.dart';
@@ -16,6 +15,10 @@ class HikeList extends _$HikeList {
   Future<void> _load() async {
     final repo = ref.read(hikeRepoProvider);
     state = await repo.getHikes();
+  }
+
+  Future<void> refresh() async {
+    await _load();
   }
 
   Future<void> addDummy() async {

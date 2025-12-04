@@ -1,3 +1,4 @@
+
 class Hike {
   final int? id;
   final String name;
@@ -10,6 +11,14 @@ class Hike {
   final String? estimatedDuration;
   final String? hikeType;
   final String? imageUrl;
+  final double? latitude;
+  final double? longitude;
+  final double? elevationGain;
+  final String? routeGeojson;
+  final double? startLat;
+  final double? startLong;
+  final double? endLat;
+  final double? endLong;
 
   Hike({
     this.id,
@@ -23,6 +32,14 @@ class Hike {
     this.estimatedDuration,
     this.hikeType,
     this.imageUrl,
+    this.latitude,
+    this.longitude,
+    this.elevationGain,
+    this.routeGeojson,
+    this.startLat,
+    this.startLong,
+    this.endLat,
+    this.endLong,
   });
 
   Map<String, dynamic> toMap() => {
@@ -37,6 +54,14 @@ class Hike {
         'estimatedDuration': estimatedDuration,
         'hikeType': hikeType,
         'imageUrl': imageUrl,
+        'latitude': latitude,
+        'longitude': longitude,
+        'elevationGain': elevationGain,
+        'routeGeojson': routeGeojson,
+        'startLat': startLat,
+        'startLong': startLong,
+        'endLat': endLat,
+        'endLong': endLong,
       };
 
   factory Hike.fromMap(Map<String, dynamic> m) => Hike(
@@ -51,5 +76,40 @@ class Hike {
         estimatedDuration: m['estimatedDuration'],
         hikeType: m['hikeType'],
         imageUrl: m['imageUrl'],
+        latitude: m['latitude'],
+        longitude: m['longitude'],
+        elevationGain: m['elevationGain'],
+        routeGeojson: m['routeGeojson'],
+        startLat: m['startLat'],
+        startLong: m['startLong'],
+        endLat: m['endLat'],
+        endLong: m['endLong'],
       );
+
+      
+}
+
+extension _HikeConverter on Hike {
+  // converts drift's generated HikeData ➜ our own Hike model
+  Hike toModel() => Hike(
+    id: id,
+    name: name,
+    location: location,
+    date: date,
+    parkingAvailable: parkingAvailable,
+    lengthInKm: lengthInKm,
+    difficulty: difficulty,
+    description: description,
+    estimatedDuration: estimatedDuration,
+    hikeType: hikeType,
+    imageUrl: imageUrl,
+    latitude: latitude,
+    longitude: longitude,
+    elevationGain: elevationGain,
+    routeGeojson: routeGeojson,
+    startLat: startLat,
+    startLong: startLong,
+    endLat: endLat,
+    endLong: endLong,
+  );
 }

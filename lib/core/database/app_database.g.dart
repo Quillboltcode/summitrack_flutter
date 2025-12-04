@@ -131,6 +131,92 @@ class $HikesTable extends Hikes with TableInfo<$HikesTable, Hike> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _latitudeMeta = const VerificationMeta(
+    'latitude',
+  );
+  @override
+  late final GeneratedColumn<double> latitude = GeneratedColumn<double>(
+    'latitude',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _longitudeMeta = const VerificationMeta(
+    'longitude',
+  );
+  @override
+  late final GeneratedColumn<double> longitude = GeneratedColumn<double>(
+    'longitude',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _elevationGainMeta = const VerificationMeta(
+    'elevationGain',
+  );
+  @override
+  late final GeneratedColumn<double> elevationGain = GeneratedColumn<double>(
+    'elevation_gain',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _routeGeojsonMeta = const VerificationMeta(
+    'routeGeojson',
+  );
+  @override
+  late final GeneratedColumn<String> routeGeojson = GeneratedColumn<String>(
+    'route_geojson',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startLatMeta = const VerificationMeta(
+    'startLat',
+  );
+  @override
+  late final GeneratedColumn<double> startLat = GeneratedColumn<double>(
+    'start_lat',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startLongMeta = const VerificationMeta(
+    'startLong',
+  );
+  @override
+  late final GeneratedColumn<double> startLong = GeneratedColumn<double>(
+    'start_long',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _endLatMeta = const VerificationMeta('endLat');
+  @override
+  late final GeneratedColumn<double> endLat = GeneratedColumn<double>(
+    'end_lat',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _endLongMeta = const VerificationMeta(
+    'endLong',
+  );
+  @override
+  late final GeneratedColumn<double> endLong = GeneratedColumn<double>(
+    'end_long',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -144,6 +230,14 @@ class $HikesTable extends Hikes with TableInfo<$HikesTable, Hike> {
     estimatedDuration,
     hikeType,
     imageUrl,
+    latitude,
+    longitude,
+    elevationGain,
+    routeGeojson,
+    startLat,
+    startLong,
+    endLat,
+    endLong,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -244,6 +338,60 @@ class $HikesTable extends Hikes with TableInfo<$HikesTable, Hike> {
         imageUrl.isAcceptableOrUnknown(data['image_url']!, _imageUrlMeta),
       );
     }
+    if (data.containsKey('latitude')) {
+      context.handle(
+        _latitudeMeta,
+        latitude.isAcceptableOrUnknown(data['latitude']!, _latitudeMeta),
+      );
+    }
+    if (data.containsKey('longitude')) {
+      context.handle(
+        _longitudeMeta,
+        longitude.isAcceptableOrUnknown(data['longitude']!, _longitudeMeta),
+      );
+    }
+    if (data.containsKey('elevation_gain')) {
+      context.handle(
+        _elevationGainMeta,
+        elevationGain.isAcceptableOrUnknown(
+          data['elevation_gain']!,
+          _elevationGainMeta,
+        ),
+      );
+    }
+    if (data.containsKey('route_geojson')) {
+      context.handle(
+        _routeGeojsonMeta,
+        routeGeojson.isAcceptableOrUnknown(
+          data['route_geojson']!,
+          _routeGeojsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('start_lat')) {
+      context.handle(
+        _startLatMeta,
+        startLat.isAcceptableOrUnknown(data['start_lat']!, _startLatMeta),
+      );
+    }
+    if (data.containsKey('start_long')) {
+      context.handle(
+        _startLongMeta,
+        startLong.isAcceptableOrUnknown(data['start_long']!, _startLongMeta),
+      );
+    }
+    if (data.containsKey('end_lat')) {
+      context.handle(
+        _endLatMeta,
+        endLat.isAcceptableOrUnknown(data['end_lat']!, _endLatMeta),
+      );
+    }
+    if (data.containsKey('end_long')) {
+      context.handle(
+        _endLongMeta,
+        endLong.isAcceptableOrUnknown(data['end_long']!, _endLongMeta),
+      );
+    }
     return context;
   }
 
@@ -297,6 +445,38 @@ class $HikesTable extends Hikes with TableInfo<$HikesTable, Hike> {
         DriftSqlType.string,
         data['${effectivePrefix}image_url'],
       ),
+      latitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}latitude'],
+      ),
+      longitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}longitude'],
+      ),
+      elevationGain: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}elevation_gain'],
+      ),
+      routeGeojson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}route_geojson'],
+      ),
+      startLat: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}start_lat'],
+      ),
+      startLong: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}start_long'],
+      ),
+      endLat: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}end_lat'],
+      ),
+      endLong: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}end_long'],
+      ),
     );
   }
 
@@ -318,6 +498,14 @@ class Hike extends DataClass implements Insertable<Hike> {
   final String? estimatedDuration;
   final String? hikeType;
   final String? imageUrl;
+  final double? latitude;
+  final double? longitude;
+  final double? elevationGain;
+  final String? routeGeojson;
+  final double? startLat;
+  final double? startLong;
+  final double? endLat;
+  final double? endLong;
   const Hike({
     required this.id,
     required this.name,
@@ -330,6 +518,14 @@ class Hike extends DataClass implements Insertable<Hike> {
     this.estimatedDuration,
     this.hikeType,
     this.imageUrl,
+    this.latitude,
+    this.longitude,
+    this.elevationGain,
+    this.routeGeojson,
+    this.startLat,
+    this.startLong,
+    this.endLat,
+    this.endLong,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -352,6 +548,30 @@ class Hike extends DataClass implements Insertable<Hike> {
     }
     if (!nullToAbsent || imageUrl != null) {
       map['image_url'] = Variable<String>(imageUrl);
+    }
+    if (!nullToAbsent || latitude != null) {
+      map['latitude'] = Variable<double>(latitude);
+    }
+    if (!nullToAbsent || longitude != null) {
+      map['longitude'] = Variable<double>(longitude);
+    }
+    if (!nullToAbsent || elevationGain != null) {
+      map['elevation_gain'] = Variable<double>(elevationGain);
+    }
+    if (!nullToAbsent || routeGeojson != null) {
+      map['route_geojson'] = Variable<String>(routeGeojson);
+    }
+    if (!nullToAbsent || startLat != null) {
+      map['start_lat'] = Variable<double>(startLat);
+    }
+    if (!nullToAbsent || startLong != null) {
+      map['start_long'] = Variable<double>(startLong);
+    }
+    if (!nullToAbsent || endLat != null) {
+      map['end_lat'] = Variable<double>(endLat);
+    }
+    if (!nullToAbsent || endLong != null) {
+      map['end_long'] = Variable<double>(endLong);
     }
     return map;
   }
@@ -377,6 +597,30 @@ class Hike extends DataClass implements Insertable<Hike> {
       imageUrl: imageUrl == null && nullToAbsent
           ? const Value.absent()
           : Value(imageUrl),
+      latitude: latitude == null && nullToAbsent
+          ? const Value.absent()
+          : Value(latitude),
+      longitude: longitude == null && nullToAbsent
+          ? const Value.absent()
+          : Value(longitude),
+      elevationGain: elevationGain == null && nullToAbsent
+          ? const Value.absent()
+          : Value(elevationGain),
+      routeGeojson: routeGeojson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(routeGeojson),
+      startLat: startLat == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startLat),
+      startLong: startLong == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startLong),
+      endLat: endLat == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endLat),
+      endLong: endLong == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endLong),
     );
   }
 
@@ -399,6 +643,14 @@ class Hike extends DataClass implements Insertable<Hike> {
       ),
       hikeType: serializer.fromJson<String?>(json['hikeType']),
       imageUrl: serializer.fromJson<String?>(json['imageUrl']),
+      latitude: serializer.fromJson<double?>(json['latitude']),
+      longitude: serializer.fromJson<double?>(json['longitude']),
+      elevationGain: serializer.fromJson<double?>(json['elevationGain']),
+      routeGeojson: serializer.fromJson<String?>(json['routeGeojson']),
+      startLat: serializer.fromJson<double?>(json['startLat']),
+      startLong: serializer.fromJson<double?>(json['startLong']),
+      endLat: serializer.fromJson<double?>(json['endLat']),
+      endLong: serializer.fromJson<double?>(json['endLong']),
     );
   }
   @override
@@ -416,6 +668,14 @@ class Hike extends DataClass implements Insertable<Hike> {
       'estimatedDuration': serializer.toJson<String?>(estimatedDuration),
       'hikeType': serializer.toJson<String?>(hikeType),
       'imageUrl': serializer.toJson<String?>(imageUrl),
+      'latitude': serializer.toJson<double?>(latitude),
+      'longitude': serializer.toJson<double?>(longitude),
+      'elevationGain': serializer.toJson<double?>(elevationGain),
+      'routeGeojson': serializer.toJson<String?>(routeGeojson),
+      'startLat': serializer.toJson<double?>(startLat),
+      'startLong': serializer.toJson<double?>(startLong),
+      'endLat': serializer.toJson<double?>(endLat),
+      'endLong': serializer.toJson<double?>(endLong),
     };
   }
 
@@ -431,6 +691,14 @@ class Hike extends DataClass implements Insertable<Hike> {
     Value<String?> estimatedDuration = const Value.absent(),
     Value<String?> hikeType = const Value.absent(),
     Value<String?> imageUrl = const Value.absent(),
+    Value<double?> latitude = const Value.absent(),
+    Value<double?> longitude = const Value.absent(),
+    Value<double?> elevationGain = const Value.absent(),
+    Value<String?> routeGeojson = const Value.absent(),
+    Value<double?> startLat = const Value.absent(),
+    Value<double?> startLong = const Value.absent(),
+    Value<double?> endLat = const Value.absent(),
+    Value<double?> endLong = const Value.absent(),
   }) => Hike(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -445,6 +713,16 @@ class Hike extends DataClass implements Insertable<Hike> {
         : this.estimatedDuration,
     hikeType: hikeType.present ? hikeType.value : this.hikeType,
     imageUrl: imageUrl.present ? imageUrl.value : this.imageUrl,
+    latitude: latitude.present ? latitude.value : this.latitude,
+    longitude: longitude.present ? longitude.value : this.longitude,
+    elevationGain: elevationGain.present
+        ? elevationGain.value
+        : this.elevationGain,
+    routeGeojson: routeGeojson.present ? routeGeojson.value : this.routeGeojson,
+    startLat: startLat.present ? startLat.value : this.startLat,
+    startLong: startLong.present ? startLong.value : this.startLong,
+    endLat: endLat.present ? endLat.value : this.endLat,
+    endLong: endLong.present ? endLong.value : this.endLong,
   );
   Hike copyWithCompanion(HikesCompanion data) {
     return Hike(
@@ -469,6 +747,18 @@ class Hike extends DataClass implements Insertable<Hike> {
           : this.estimatedDuration,
       hikeType: data.hikeType.present ? data.hikeType.value : this.hikeType,
       imageUrl: data.imageUrl.present ? data.imageUrl.value : this.imageUrl,
+      latitude: data.latitude.present ? data.latitude.value : this.latitude,
+      longitude: data.longitude.present ? data.longitude.value : this.longitude,
+      elevationGain: data.elevationGain.present
+          ? data.elevationGain.value
+          : this.elevationGain,
+      routeGeojson: data.routeGeojson.present
+          ? data.routeGeojson.value
+          : this.routeGeojson,
+      startLat: data.startLat.present ? data.startLat.value : this.startLat,
+      startLong: data.startLong.present ? data.startLong.value : this.startLong,
+      endLat: data.endLat.present ? data.endLat.value : this.endLat,
+      endLong: data.endLong.present ? data.endLong.value : this.endLong,
     );
   }
 
@@ -485,7 +775,15 @@ class Hike extends DataClass implements Insertable<Hike> {
           ..write('description: $description, ')
           ..write('estimatedDuration: $estimatedDuration, ')
           ..write('hikeType: $hikeType, ')
-          ..write('imageUrl: $imageUrl')
+          ..write('imageUrl: $imageUrl, ')
+          ..write('latitude: $latitude, ')
+          ..write('longitude: $longitude, ')
+          ..write('elevationGain: $elevationGain, ')
+          ..write('routeGeojson: $routeGeojson, ')
+          ..write('startLat: $startLat, ')
+          ..write('startLong: $startLong, ')
+          ..write('endLat: $endLat, ')
+          ..write('endLong: $endLong')
           ..write(')'))
         .toString();
   }
@@ -503,6 +801,14 @@ class Hike extends DataClass implements Insertable<Hike> {
     estimatedDuration,
     hikeType,
     imageUrl,
+    latitude,
+    longitude,
+    elevationGain,
+    routeGeojson,
+    startLat,
+    startLong,
+    endLat,
+    endLong,
   );
   @override
   bool operator ==(Object other) =>
@@ -518,7 +824,15 @@ class Hike extends DataClass implements Insertable<Hike> {
           other.description == this.description &&
           other.estimatedDuration == this.estimatedDuration &&
           other.hikeType == this.hikeType &&
-          other.imageUrl == this.imageUrl);
+          other.imageUrl == this.imageUrl &&
+          other.latitude == this.latitude &&
+          other.longitude == this.longitude &&
+          other.elevationGain == this.elevationGain &&
+          other.routeGeojson == this.routeGeojson &&
+          other.startLat == this.startLat &&
+          other.startLong == this.startLong &&
+          other.endLat == this.endLat &&
+          other.endLong == this.endLong);
 }
 
 class HikesCompanion extends UpdateCompanion<Hike> {
@@ -533,6 +847,14 @@ class HikesCompanion extends UpdateCompanion<Hike> {
   final Value<String?> estimatedDuration;
   final Value<String?> hikeType;
   final Value<String?> imageUrl;
+  final Value<double?> latitude;
+  final Value<double?> longitude;
+  final Value<double?> elevationGain;
+  final Value<String?> routeGeojson;
+  final Value<double?> startLat;
+  final Value<double?> startLong;
+  final Value<double?> endLat;
+  final Value<double?> endLong;
   const HikesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -545,6 +867,14 @@ class HikesCompanion extends UpdateCompanion<Hike> {
     this.estimatedDuration = const Value.absent(),
     this.hikeType = const Value.absent(),
     this.imageUrl = const Value.absent(),
+    this.latitude = const Value.absent(),
+    this.longitude = const Value.absent(),
+    this.elevationGain = const Value.absent(),
+    this.routeGeojson = const Value.absent(),
+    this.startLat = const Value.absent(),
+    this.startLong = const Value.absent(),
+    this.endLat = const Value.absent(),
+    this.endLong = const Value.absent(),
   });
   HikesCompanion.insert({
     this.id = const Value.absent(),
@@ -558,6 +888,14 @@ class HikesCompanion extends UpdateCompanion<Hike> {
     this.estimatedDuration = const Value.absent(),
     this.hikeType = const Value.absent(),
     this.imageUrl = const Value.absent(),
+    this.latitude = const Value.absent(),
+    this.longitude = const Value.absent(),
+    this.elevationGain = const Value.absent(),
+    this.routeGeojson = const Value.absent(),
+    this.startLat = const Value.absent(),
+    this.startLong = const Value.absent(),
+    this.endLat = const Value.absent(),
+    this.endLong = const Value.absent(),
   }) : name = Value(name),
        location = Value(location),
        date = Value(date),
@@ -576,6 +914,14 @@ class HikesCompanion extends UpdateCompanion<Hike> {
     Expression<String>? estimatedDuration,
     Expression<String>? hikeType,
     Expression<String>? imageUrl,
+    Expression<double>? latitude,
+    Expression<double>? longitude,
+    Expression<double>? elevationGain,
+    Expression<String>? routeGeojson,
+    Expression<double>? startLat,
+    Expression<double>? startLong,
+    Expression<double>? endLat,
+    Expression<double>? endLong,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -589,6 +935,14 @@ class HikesCompanion extends UpdateCompanion<Hike> {
       if (estimatedDuration != null) 'estimated_duration': estimatedDuration,
       if (hikeType != null) 'hike_type': hikeType,
       if (imageUrl != null) 'image_url': imageUrl,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
+      if (elevationGain != null) 'elevation_gain': elevationGain,
+      if (routeGeojson != null) 'route_geojson': routeGeojson,
+      if (startLat != null) 'start_lat': startLat,
+      if (startLong != null) 'start_long': startLong,
+      if (endLat != null) 'end_lat': endLat,
+      if (endLong != null) 'end_long': endLong,
     });
   }
 
@@ -604,6 +958,14 @@ class HikesCompanion extends UpdateCompanion<Hike> {
     Value<String?>? estimatedDuration,
     Value<String?>? hikeType,
     Value<String?>? imageUrl,
+    Value<double?>? latitude,
+    Value<double?>? longitude,
+    Value<double?>? elevationGain,
+    Value<String?>? routeGeojson,
+    Value<double?>? startLat,
+    Value<double?>? startLong,
+    Value<double?>? endLat,
+    Value<double?>? endLong,
   }) {
     return HikesCompanion(
       id: id ?? this.id,
@@ -617,6 +979,14 @@ class HikesCompanion extends UpdateCompanion<Hike> {
       estimatedDuration: estimatedDuration ?? this.estimatedDuration,
       hikeType: hikeType ?? this.hikeType,
       imageUrl: imageUrl ?? this.imageUrl,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      elevationGain: elevationGain ?? this.elevationGain,
+      routeGeojson: routeGeojson ?? this.routeGeojson,
+      startLat: startLat ?? this.startLat,
+      startLong: startLong ?? this.startLong,
+      endLat: endLat ?? this.endLat,
+      endLong: endLong ?? this.endLong,
     );
   }
 
@@ -656,6 +1026,30 @@ class HikesCompanion extends UpdateCompanion<Hike> {
     if (imageUrl.present) {
       map['image_url'] = Variable<String>(imageUrl.value);
     }
+    if (latitude.present) {
+      map['latitude'] = Variable<double>(latitude.value);
+    }
+    if (longitude.present) {
+      map['longitude'] = Variable<double>(longitude.value);
+    }
+    if (elevationGain.present) {
+      map['elevation_gain'] = Variable<double>(elevationGain.value);
+    }
+    if (routeGeojson.present) {
+      map['route_geojson'] = Variable<String>(routeGeojson.value);
+    }
+    if (startLat.present) {
+      map['start_lat'] = Variable<double>(startLat.value);
+    }
+    if (startLong.present) {
+      map['start_long'] = Variable<double>(startLong.value);
+    }
+    if (endLat.present) {
+      map['end_lat'] = Variable<double>(endLat.value);
+    }
+    if (endLong.present) {
+      map['end_long'] = Variable<double>(endLong.value);
+    }
     return map;
   }
 
@@ -672,7 +1066,15 @@ class HikesCompanion extends UpdateCompanion<Hike> {
           ..write('description: $description, ')
           ..write('estimatedDuration: $estimatedDuration, ')
           ..write('hikeType: $hikeType, ')
-          ..write('imageUrl: $imageUrl')
+          ..write('imageUrl: $imageUrl, ')
+          ..write('latitude: $latitude, ')
+          ..write('longitude: $longitude, ')
+          ..write('elevationGain: $elevationGain, ')
+          ..write('routeGeojson: $routeGeojson, ')
+          ..write('startLat: $startLat, ')
+          ..write('startLong: $startLong, ')
+          ..write('endLat: $endLat, ')
+          ..write('endLong: $endLong')
           ..write(')'))
         .toString();
   }
@@ -702,6 +1104,14 @@ typedef $$HikesTableCreateCompanionBuilder =
       Value<String?> estimatedDuration,
       Value<String?> hikeType,
       Value<String?> imageUrl,
+      Value<double?> latitude,
+      Value<double?> longitude,
+      Value<double?> elevationGain,
+      Value<String?> routeGeojson,
+      Value<double?> startLat,
+      Value<double?> startLong,
+      Value<double?> endLat,
+      Value<double?> endLong,
     });
 typedef $$HikesTableUpdateCompanionBuilder =
     HikesCompanion Function({
@@ -716,6 +1126,14 @@ typedef $$HikesTableUpdateCompanionBuilder =
       Value<String?> estimatedDuration,
       Value<String?> hikeType,
       Value<String?> imageUrl,
+      Value<double?> latitude,
+      Value<double?> longitude,
+      Value<double?> elevationGain,
+      Value<String?> routeGeojson,
+      Value<double?> startLat,
+      Value<double?> startLong,
+      Value<double?> endLat,
+      Value<double?> endLong,
     });
 
 class $$HikesTableFilterComposer extends Composer<_$AppDatabase, $HikesTable> {
@@ -778,6 +1196,46 @@ class $$HikesTableFilterComposer extends Composer<_$AppDatabase, $HikesTable> {
 
   ColumnFilters<String> get imageUrl => $composableBuilder(
     column: $table.imageUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get latitude => $composableBuilder(
+    column: $table.latitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get longitude => $composableBuilder(
+    column: $table.longitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get elevationGain => $composableBuilder(
+    column: $table.elevationGain,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get routeGeojson => $composableBuilder(
+    column: $table.routeGeojson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get startLat => $composableBuilder(
+    column: $table.startLat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get startLong => $composableBuilder(
+    column: $table.startLong,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get endLat => $composableBuilder(
+    column: $table.endLat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get endLong => $composableBuilder(
+    column: $table.endLong,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -845,6 +1303,46 @@ class $$HikesTableOrderingComposer
     column: $table.imageUrl,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<double> get latitude => $composableBuilder(
+    column: $table.latitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get longitude => $composableBuilder(
+    column: $table.longitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get elevationGain => $composableBuilder(
+    column: $table.elevationGain,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get routeGeojson => $composableBuilder(
+    column: $table.routeGeojson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get startLat => $composableBuilder(
+    column: $table.startLat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get startLong => $composableBuilder(
+    column: $table.startLong,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get endLat => $composableBuilder(
+    column: $table.endLat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get endLong => $composableBuilder(
+    column: $table.endLong,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$HikesTableAnnotationComposer
@@ -898,6 +1396,34 @@ class $$HikesTableAnnotationComposer
 
   GeneratedColumn<String> get imageUrl =>
       $composableBuilder(column: $table.imageUrl, builder: (column) => column);
+
+  GeneratedColumn<double> get latitude =>
+      $composableBuilder(column: $table.latitude, builder: (column) => column);
+
+  GeneratedColumn<double> get longitude =>
+      $composableBuilder(column: $table.longitude, builder: (column) => column);
+
+  GeneratedColumn<double> get elevationGain => $composableBuilder(
+    column: $table.elevationGain,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get routeGeojson => $composableBuilder(
+    column: $table.routeGeojson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get startLat =>
+      $composableBuilder(column: $table.startLat, builder: (column) => column);
+
+  GeneratedColumn<double> get startLong =>
+      $composableBuilder(column: $table.startLong, builder: (column) => column);
+
+  GeneratedColumn<double> get endLat =>
+      $composableBuilder(column: $table.endLat, builder: (column) => column);
+
+  GeneratedColumn<double> get endLong =>
+      $composableBuilder(column: $table.endLong, builder: (column) => column);
 }
 
 class $$HikesTableTableManager
@@ -939,6 +1465,14 @@ class $$HikesTableTableManager
                 Value<String?> estimatedDuration = const Value.absent(),
                 Value<String?> hikeType = const Value.absent(),
                 Value<String?> imageUrl = const Value.absent(),
+                Value<double?> latitude = const Value.absent(),
+                Value<double?> longitude = const Value.absent(),
+                Value<double?> elevationGain = const Value.absent(),
+                Value<String?> routeGeojson = const Value.absent(),
+                Value<double?> startLat = const Value.absent(),
+                Value<double?> startLong = const Value.absent(),
+                Value<double?> endLat = const Value.absent(),
+                Value<double?> endLong = const Value.absent(),
               }) => HikesCompanion(
                 id: id,
                 name: name,
@@ -951,6 +1485,14 @@ class $$HikesTableTableManager
                 estimatedDuration: estimatedDuration,
                 hikeType: hikeType,
                 imageUrl: imageUrl,
+                latitude: latitude,
+                longitude: longitude,
+                elevationGain: elevationGain,
+                routeGeojson: routeGeojson,
+                startLat: startLat,
+                startLong: startLong,
+                endLat: endLat,
+                endLong: endLong,
               ),
           createCompanionCallback:
               ({
@@ -965,6 +1507,14 @@ class $$HikesTableTableManager
                 Value<String?> estimatedDuration = const Value.absent(),
                 Value<String?> hikeType = const Value.absent(),
                 Value<String?> imageUrl = const Value.absent(),
+                Value<double?> latitude = const Value.absent(),
+                Value<double?> longitude = const Value.absent(),
+                Value<double?> elevationGain = const Value.absent(),
+                Value<String?> routeGeojson = const Value.absent(),
+                Value<double?> startLat = const Value.absent(),
+                Value<double?> startLong = const Value.absent(),
+                Value<double?> endLat = const Value.absent(),
+                Value<double?> endLong = const Value.absent(),
               }) => HikesCompanion.insert(
                 id: id,
                 name: name,
@@ -977,6 +1527,14 @@ class $$HikesTableTableManager
                 estimatedDuration: estimatedDuration,
                 hikeType: hikeType,
                 imageUrl: imageUrl,
+                latitude: latitude,
+                longitude: longitude,
+                elevationGain: elevationGain,
+                routeGeojson: routeGeojson,
+                startLat: startLat,
+                startLong: startLong,
+                endLat: endLat,
+                endLong: endLong,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
